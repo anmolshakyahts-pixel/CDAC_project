@@ -1,0 +1,7 @@
+C:\Users\anmol\IdeaProjects\backend\src\main\java\com\example\backend\BackendApplication.java
+C:\Users\anmol\IdeaProjects\backend\src\main\java\com\example\backend\config\SecurityConfig.java
+C:\Users\anmol\IdeaProjects\backend\src\main\java\com\example\backend\controller\AuthController.java
+C:\Users\anmol\IdeaProjects\backend\src\main\java\com\example\backend\dto\LoginRequest.java
+C:\Users\anmol\IdeaProjects\backend\src\main\java\com\example\backend\model\User.java
+C:\Users\anmol\IdeaProjects\backend\src\main\java\com\example\backend\repository\UserRepository.java
+C:\Users\anmol\IdeaProjects\backend\src\main\java\com\example\backend\service\AuthService.java
