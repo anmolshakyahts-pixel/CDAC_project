@@ -1,9 +1,9 @@
 import { useState } from "react";
 import LoginView from "../views/LoginView";
+import { loginUser } from "../services/authService";
 import "../styles/auth.css";
 
-export default function LoginPage({ onGoRegister, onGoStaff }) {
-    
+export default function LoginPage({ onGoRegister, onGoStaff, onLoginSuccess }) {
   const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
   const [showPass, setShowPass] = useState(false);
@@ -16,7 +16,7 @@ export default function LoginPage({ onGoRegister, onGoStaff }) {
     if (name === "password") setPassword(value);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
     setMessage("");
@@ -26,7 +26,23 @@ export default function LoginPage({ onGoRegister, onGoStaff }) {
       return;
     }
 
-    setMessage(`Logging in: ${identifier}`);
+    try {
+      setMessage(`Logging in: ${identifier}`);
+      const data = await loginUser({
+        identifier: identifier.trim(),
+        password,
+      });
+
+      setMessage(data.message || "Login successful!");
+      console.log("Login response:", data);
+
+      if (onLoginSuccess) {
+        onLoginSuccess(data);
+      }
+    } catch (err) {
+      setMessage("");
+      setError(err.message || "Backend se connect nahi ho pa raha.");
+    }
   };
 
   return (
