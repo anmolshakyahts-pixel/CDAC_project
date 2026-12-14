@@ -1,43 +1,62 @@
 import { useState } from "react";
-import LoginPage from "./page/LoginPage";
-import RegisterPage from "./page/RegisterPage";
-import StaffLoginPage from "./page/StaffLoginPage";
+import HomePage from "./page/HomePage";
+import AboutPage from "./page/AboutPage";
 import DashboardPage from "./page/DashboardPage";
+import "./styles/auth.css";
 
 export default function App() {
-  const [currentPage, setCurrentPage] = useState("login"); // "login" | "register" | "staff-login" | "dashboard"
+  const [activeTab, setActiveTab] = useState("home"); // Default page: Home
   const [authData, setAuthData] = useState(null);
 
-  if (currentPage === "register") {
-    return <RegisterPage onGoLogin={() => setCurrentPage("login")} />;
-  }
+  const handleSelectTab = (tabId) => {
+    setActiveTab(tabId || "home");
+  };
 
-  if (currentPage === "staff-login") {
+  const handleAuthSuccess = (data) => {
+    setAuthData(data);
+    setActiveTab("dashboard");
+  };
+
+  const handleLogout = () => {
+    setAuthData(null);
+    setActiveTab("home");
+  };
+
+  const handleSearchFlights = (searchPayload) => {
+    console.log("Search Flights:", searchPayload);
+  };
+
+  if (activeTab === "dashboard" && authData) {
     return (
-      <StaffLoginPage
-        onGoPassengerLogin={() => setCurrentPage("login")}
-        onStaffLoginSuccess={(data) => {
-          setAuthData(data);
-          setCurrentPage("dashboard");
-        }}
+      <DashboardPage
+        authData={authData}
+        onLogout={handleLogout}
+        onGoHome={() => setActiveTab("home")}
+        onSelectTab={handleSelectTab}
       />
     );
   }
 
-  if (currentPage === "dashboard") {
-    return <DashboardPage authData={authData} />;
+  if (activeTab === "about") {
+    return (
+      <AboutPage
+        activeTab={activeTab}
+        user={authData}
+        onSelectTab={handleSelectTab}
+        onAuthSuccess={handleAuthSuccess}
+        onLogout={handleLogout}
+      />
+    );
   }
 
   return (
-    <LoginPage
-      onGoRegister={() => setCurrentPage("register")}
-      onGoStaff={() => setCurrentPage("staff-login")}
-      onLoginSuccess={(data) => {
-        setAuthData(data);
-        setCurrentPage("dashboard");
-      }}
+    <HomePage
+      activeTab="home"
+      user={authData}
+      onSelectTab={handleSelectTab}
+      onAuthSuccess={handleAuthSuccess}
+      onLogout={handleLogout}
+      onSearchFlights={handleSearchFlights}
     />
   );
 }
-
-

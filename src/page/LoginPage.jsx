@@ -1,60 +1,62 @@
 import { useState } from "react";
 import LoginView from "../views/LoginView";
 import { loginUser } from "../services/authService";
-import "../styles/auth.css";
 
-export default function LoginPage({ onGoRegister, onGoStaff, onLoginSuccess }) {
+export default function LoginPage({
+  isOpen,
+  slides = [],
+  onClose,
+  onGoRegister,
+  onGoStaff,
+  onLoginSuccess,
+}) {
   const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
-  const [showPass, setShowPass] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
-  const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    if (name === "identifier") setIdentifier(value);
-    if (name === "password") setPassword(value);
-  };
+  if (!isOpen) return null;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
-    setMessage("");
 
     if (!identifier.trim() || !password.trim()) {
-      setError("Email / Frequent Flyer ID aur password bharna zaroori hai.");
+      setError("Please enter Email/ID and Password.");
       return;
     }
 
+    setLoading(true);
     try {
-      setMessage(`Logging in: ${identifier}`);
       const data = await loginUser({
         identifier: identifier.trim(),
         password,
       });
-
-      setMessage(data.message || "Login successful!");
-      console.log("Login response:", data);
-
-      if (onLoginSuccess) {
-        onLoginSuccess(data);
-      }
+      setIdentifier("");
+      setPassword("");
+      onLoginSuccess?.(data);
     } catch (err) {
-      setMessage("");
-      setError(err.message || "Backend se connect nahi ho pa raha.");
+      setError(err?.message || "Login failed");
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
     <LoginView
+      isOpen={isOpen}
+      slides={slides}
       identifier={identifier}
       password={password}
-      showPass={showPass}
+      showPassword={showPassword}
       error={error}
-      message={message}
-      onChange={handleChange}
-      onTogglePass={() => setShowPass((prev) => !prev)}
+      loading={loading}
+      onIdentifierChange={setIdentifier}
+      onPasswordChange={setPassword}
+      onTogglePassword={() => setShowPassword((prev) => !prev)}
       onSubmit={handleSubmit}
+      onClose={onClose}
       onGoRegister={onGoRegister}
       onGoStaff={onGoStaff}
     />

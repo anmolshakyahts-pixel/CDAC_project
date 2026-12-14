@@ -1,11 +1,19 @@
-import { useState } from "react";
+    import { useState } from "react";
 import RegisterView from "../views/RegisterView";
+import { registerUser } from "../services/authService";
 import "../styles/auth.css";
 
-export default function RegisterPage({ onGoLogin }) {
+export default function RegisterPage({
+  isOpen = true,
+  slides = [],
+  onClose,
+  onGoLogin,
+  onRegisterSuccess,
+}) {
   const [showPass, setShowPass] = useState(false);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const [form, setForm] = useState({
     fullName: "",
@@ -15,11 +23,13 @@ export default function RegisterPage({ onGoLogin }) {
     confirmPassword: "",
   });
 
+  if (!isOpen) return null;
+
   const handleChange = (e) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
+    setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
     setMessage("");
@@ -34,18 +44,53 @@ export default function RegisterPage({ onGoLogin }) {
       return;
     }
 
-    setMessage(`Registration successful for ${form.email}`);
+    setLoading(true);
+    try {
+      const apiData = await registerUser({
+        fullName: form.fullName.trim(),
+        email: form.email.trim(),
+        phone: form.phone.trim(),
+        password: form.password,
+      });
+
+      const registeredUser = {
+        ...apiData,
+        fullName: apiData?.fullName || form.fullName.trim(),
+        email: apiData?.email || form.email.trim(),
+        phone: apiData?.phone || form.phone.trim(),
+        role: "PASSENGER",
+      };
+
+      setMessage(`Registration successful for ${registeredUser.email}`);
+      setForm({
+        fullName: "",
+        email: "",
+        phone: "",
+        password: "",
+        confirmPassword: "",
+      });
+
+      onRegisterSuccess?.(registeredUser);
+    } catch (err) {
+      setError(err?.message || "Registration failed");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
     <RegisterView
+      isOpen={isOpen}
+      slides={slides}
       form={form}
       showPass={showPass}
       error={error}
       message={message}
+      loading={loading}
       onChange={handleChange}
       onTogglePass={() => setShowPass((prev) => !prev)}
       onSubmit={handleSubmit}
+      onClose={onClose}
       onGoLogin={onGoLogin}
     />
   );

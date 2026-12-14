@@ -1,13 +1,23 @@
 import { useState } from "react";
 import StaffLoginView from "../views/StaffLoginView";
+import { staffLogin } from "../services/authService";
 import "../styles/auth.css";
 
-export default function StaffLoginPage({ onGoPassengerLogin, onStaffLoginSuccess }) {
+export default function StaffLoginPage({
+  isOpen = true,
+  slides = [],
+  onClose,
+  onGoPassengerLogin,
+  onStaffLoginSuccess,
+}) {
   const [staffId, setStaffId] = useState("");
   const [password, setPassword] = useState("");
   const [showPass, setShowPass] = useState(false);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  if (!isOpen) return null;
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -15,7 +25,7 @@ export default function StaffLoginPage({ onGoPassengerLogin, onStaffLoginSuccess
     if (name === "password") setPassword(value);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
     setMessage("");
@@ -25,28 +35,44 @@ export default function StaffLoginPage({ onGoPassengerLogin, onStaffLoginSuccess
       return;
     }
 
-    const staffSession = {
-      staffId: staffId.trim(),
-      role: "STAFF",
-    };
+    setLoading(true);
+    try {
+      const apiData = await staffLogin({
+        staffId: staffId.trim(),
+        password,
+      });
 
-    setMessage(`Staff login safal raha! Swagat hai, ${staffSession.staffId}.`);
+      const staffSession = {
+        ...apiData,
+        staffId: apiData?.staffId || staffId.trim(),
+        role: "STAFF",
+      };
 
-    if (onStaffLoginSuccess) {
-      onStaffLoginSuccess(staffSession);
+      setMessage(`Staff login safal raha! Swagat hai, ${staffSession.staffId}.`);
+      setStaffId("");
+      setPassword("");
+      onStaffLoginSuccess?.(staffSession);
+    } catch (err) {
+      setError(err?.message || "Staff login failed");
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
     <StaffLoginView
+      isOpen={isOpen}
+      slides={slides}
       staffId={staffId}
       password={password}
       showPass={showPass}
       error={error}
       message={message}
+      loading={loading}
       onChange={handleChange}
       onTogglePass={() => setShowPass((prev) => !prev)}
       onSubmit={handleSubmit}
+      onClose={onClose}
       onGoPassengerLogin={onGoPassengerLogin}
     />
   );

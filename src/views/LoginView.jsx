@@ -1,44 +1,54 @@
-import { Eye, EyeOff } from "lucide-react";
-import loginPlane from "../assets/login-plane.jpeg";
+import AuthSliderPanel from "./AuthSliderPanel";
 
 export default function LoginView({
-  identifier,
-  password,
-  showPass,
-  error,
-  message,
-  onChange,
-  onTogglePass,
+  isOpen = true,
+  identifier = "",
+  password = "",
+  showPassword = false,
+  error = "",
+  loading = false,
+  onIdentifierChange,
+  onPasswordChange,
+  onTogglePassword,
   onSubmit,
+  onClose,
   onGoRegister,
   onGoStaff,
 }) {
-  return (
-    
-    <div className="auth-wrapper">
-      <aside className="hero-side">
-        <img src={loginPlane} alt="Aircraft flying above clouds for login" />
-        <div className="hero-overlay" />
-        <div className="hero-text">
-          <h1>Ready for your next journey?</h1>
-          <p>Sign in karke apni flights book karein aur trips manage karein.</p>
-        </div>
-      </aside>
+  if (!isOpen) return null;
 
-      <main className="form-side">
-        <div className="auth-box">
-          <div className="brand-title">
-            <span className="welcome-badge">Welcome Back</span>
-            <h2>SKYLINE AIRWAYS</h2>
-            <p>Passenger Portal</p>
+  return (
+    <div className="nav-auth-backdrop" onClick={onClose}>
+      <div
+        className="auth-split-modal"
+        onClick={(e) => e.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Passenger Login"
+      >
+        <button
+          type="button"
+          className="popover-close-btn modal-top-close"
+          onClick={onClose}
+          aria-label="Close"
+        >
+          ×
+        </button>
+
+        <AuthSliderPanel resetKey={isOpen} />
+
+        <div className="auth-form-panel">
+          <div className="auth-center-header">
+            <span className="welcome-badge">SKYLINE AIRWAYS</span>
+            <h3>Passenger Sign In</h3>
           </div>
 
-          <div className="switch-box" role="tablist" aria-label="Auth Switch">
+          <div className="auth-mode-switch" role="tablist">
             <button
               type="button"
               role="tab"
               aria-selected="true"
-              className="switch-tab active"
+              className="auth-mode-btn active"
             >
               Login
             </button>
@@ -46,7 +56,7 @@ export default function LoginView({
               type="button"
               role="tab"
               aria-selected="false"
-              className="switch-tab"
+              className="auth-mode-btn"
               onClick={onGoRegister}
             >
               Registration
@@ -56,45 +66,46 @@ export default function LoginView({
           <form onSubmit={onSubmit} className="auth-form" noValidate>
             <input
               type="text"
-              name="identifier"
-              placeholder="Email Address or Frequent Flyer Number"
+              placeholder="Email ya Frequent Flyer ID"
               value={identifier}
-              onChange={onChange}
+              onChange={(e) => onIdentifierChange?.(e.target.value)}
             />
 
             <div className="password-box">
               <input
-                type={showPass ? "text" : "password"}
-                name="password"
+                type={showPassword ? "text" : "password"}
                 placeholder="Password"
                 value={password}
-                onChange={onChange}
+                onChange={(e) => onPasswordChange?.(e.target.value)}
               />
-              <button
-                type="button"
-                onClick={onTogglePass}
-                aria-label="Toggle password"
-              >
-                {showPass ? <EyeOff size={17} /> : <Eye size={17} />}
+              <button type="button" onClick={onTogglePassword}>
+                {showPassword ? "Hide" : "Show"}
               </button>
             </div>
 
             {error && <p className="error-text">{error}</p>}
-            {message && <p className="success-text">{message}</p>}
 
-            <button type="submit" className="submit-btn login-btn">
-              Sign In
+            <button type="submit" className="submit-btn" disabled={loading}>
+              {loading ? "Signing In..." : "Login"}
             </button>
           </form>
 
-          <div className="footer-note">
-            Airline Staff?{" "}
-            <button type="button" className="link-btn" onClick={onGoStaff}>
-              Staff Login
-            </button>
+          <div className="popover-footer auth-center-footer">
+            <p className="footer-note">
+              Naye user hain?{" "}
+              <button type="button" className="link-btn" onClick={onGoRegister}>
+                Registration
+              </button>
+            </p>
+            <p className="footer-note">
+              Airline team member?{" "}
+              <button type="button" className="link-btn" onClick={onGoStaff}>
+                Staff Login
+              </button>
+            </p>
           </div>
         </div>
-      </main>
+      </div>
     </div>
   );
 }

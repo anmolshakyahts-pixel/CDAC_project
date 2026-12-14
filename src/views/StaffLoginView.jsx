@@ -1,62 +1,65 @@
+import AuthSliderPanel from "./AuthSliderPanel";
+
 export default function StaffLoginView({
-  staffId,
-  password,
-  showPass,
-  error,
-  message,
+  isOpen = true,
+  staffId = "",
+  password = "",
+  showPass = false,
+  error = "",
+  message = "",
+  loading = false,
   onChange,
   onTogglePass,
   onSubmit,
+  onClose,
   onGoPassengerLogin,
 }) {
-  return (
-    <div className="auth-wrapper">
-      <div className="hero-side">
-        <img src="/aircraft-hero.jpg" alt="Skyline Airways Aircraft" />
-        <div className="hero-overlay" />
-        <div className="hero-text">
-          <h1>Skyline Airways Operations</h1>
-          <p>
-            Authorized airline crew, ground staff, aur dispatch team ke liye
-            internal portal.
-          </p>
-        </div>
-      </div>
+  if (!isOpen) return null;
 
-      <div className="form-side">
-        <div className="auth-box">
-          <div className="brand-title">
-            <span className="welcome-badge">Staff Portal</span>
-            <h2>SKYLINE AIRWAYS</h2>
-            <p>Airline Staff &amp; Operations Sign In</p>
+  return (
+    <div className="nav-auth-backdrop" onClick={onClose}>
+      <div
+        className="auth-split-modal"
+        onClick={(e) => e.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Staff Login"
+      >
+        <button
+          type="button"
+          className="popover-close-btn modal-top-close"
+          onClick={onClose}
+          aria-label="Close"
+        >
+          ×
+        </button>
+
+        <AuthSliderPanel resetKey={isOpen} />
+
+        <div className="auth-form-panel">
+          <div className="auth-center-header">
+            <span className="welcome-badge">SKYLINE CREW & OPS</span>
+            <h3>Staff Sign In</h3>
           </div>
 
-          <form className="auth-form" onSubmit={onSubmit}>
+          <form onSubmit={onSubmit} className="auth-form" noValidate>
             <input
-              id="staffId"
               type="text"
               name="staffId"
+              placeholder="Staff ID ya Work Email"
               value={staffId}
               onChange={onChange}
-              placeholder="Staff ID / Work Email"
-              autoComplete="username"
             />
 
             <div className="password-box">
               <input
-                id="staffPassword"
                 type={showPass ? "text" : "password"}
                 name="password"
+                placeholder="Password"
                 value={password}
                 onChange={onChange}
-                placeholder="Enter password"
-                autoComplete="current-password"
               />
-              <button
-                type="button"
-                onClick={onTogglePass}
-                aria-label="Toggle password visibility"
-              >
+              <button type="button" onClick={onTogglePass}>
                 {showPass ? "Hide" : "Show"}
               </button>
             </div>
@@ -64,21 +67,23 @@ export default function StaffLoginView({
             {error && <p className="error-text">{error}</p>}
             {message && <p className="success-text">{message}</p>}
 
-            <button type="submit" className="submit-btn">
-              Staff Sign In
+            <button type="submit" className="submit-btn" disabled={loading}>
+              {loading ? "Signing In..." : "Staff Login"}
             </button>
           </form>
 
-          <p className="footer-note">
-            Passenger hain?{" "}
-            <button
-              type="button"
-              className="link-btn"
-              onClick={onGoPassengerLogin}
-            >
-              Passenger Login par wapas jayein
-            </button>
-          </p>
+          <div className="popover-footer auth-center-footer">
+            <p className="footer-note">
+              Passenger account hai?{" "}
+              <button
+                type="button"
+                className="link-btn"
+                onClick={onGoPassengerLogin}
+              >
+                Passenger Login
+              </button>
+            </p>
+          </div>
         </div>
       </div>
     </div>
