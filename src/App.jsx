@@ -5,7 +5,7 @@ import DashboardPage from "./page/DashboardPage";
 import "./styles/auth.css";
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState("home"); // Default page: Home
+  const [activeTab, setActiveTab] = useState("home"); 
   const [authData, setAuthData] = useState(null);
 
   const handleSelectTab = (tabId) => {
