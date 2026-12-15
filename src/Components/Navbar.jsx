@@ -1,8 +1,8 @@
 import { useState } from "react";
 import NavbarView from "../views/NavbarView";
-import LoginPage from "./LoginPage";
-import RegisterPage from "./RegisterPage";
-import StaffLoginPage from "./StaffLoginPage";
+import Login from "./Login";
+import Register from "./Register";
+import StaffLogin from "./StaffLogin";
 import loginPlaneImg from "../assets/login-plane.jpeg";
 import registerPlaneImg from "../assets/register-plane.jpeg";
 import "../styles/auth.css";
@@ -27,7 +27,7 @@ const AUTH_SLIDES = [
   },
 ];
 
-export default function NavbarPage({
+export default function Navbar({
   activeTab = "home",
   user = null,
   onSelectTab,
@@ -64,7 +64,7 @@ export default function NavbarPage({
         onLogout={onLogout}
       />
 
-      <LoginPage
+      <Login
         isOpen={authModal === "login"}
         slides={AUTH_SLIDES}
         onClose={closeModal}
@@ -73,7 +73,7 @@ export default function NavbarPage({
         onLoginSuccess={handleLoginSuccess}
       />
 
-      <RegisterPage
+      <Register
         isOpen={authModal === "register"}
         slides={AUTH_SLIDES}
         onClose={closeModal}
@@ -81,7 +81,7 @@ export default function NavbarPage({
         onRegisterSuccess={handleRegisterSuccess}
       />
 
-      <StaffLoginPage
+      <StaffLogin
         isOpen={authModal === "staff"}
         slides={AUTH_SLIDES}
         onClose={closeModal}

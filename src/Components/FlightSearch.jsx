@@ -16,7 +16,7 @@ const TRAVEL_CLASSES = [
   "First Class",
 ];
 
-export default function FlightSearchPage({ onSearchFlights }) {
+export default function FlightSearch({ onSearchFlights }) {
   const [tripType, setTripType] = useState("oneWay"); // "oneWay" | "roundTrip"
   const [fromCity, setFromCity] = useState("New Delhi (DEL)");
   const [toCity, setToCity] = useState("Mumbai (BOM)");

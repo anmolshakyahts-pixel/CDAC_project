@@ -1,4 +1,4 @@
-import AuthSliderPanel from "./AuthSliderPanel";
+import AuthSliderPanel from "../Components/AuthSliderPanel";
 
 export default function LoginView({
   isOpen = true,

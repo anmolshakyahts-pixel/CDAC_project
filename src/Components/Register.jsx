@@ -3,7 +3,7 @@ import RegisterView from "../views/RegisterView";
 import { registerUser } from "../services/authService";
 import "../styles/auth.css";
 
-export default function RegisterPage({
+export default function Register({
   isOpen = true,
   slides = [],
   onClose,

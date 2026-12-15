@@ -2,7 +2,7 @@ import { useState } from "react";
 import LoginView from "../views/LoginView";
 import { loginUser } from "../services/authService";
 
-export default function LoginPage({
+export default function Login({
   isOpen,
   slides = [],
   onClose,

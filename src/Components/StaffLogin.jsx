@@ -3,7 +3,7 @@ import StaffLoginView from "../views/StaffLoginView";
 import { staffLogin } from "../services/authService";
 import "../styles/auth.css";
 
-export default function StaffLoginPage({
+export default function StaffLogin({
   isOpen = true,
   slides = [],
   onClose,

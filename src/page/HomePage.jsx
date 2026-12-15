@@ -1,5 +1,5 @@
-import NavbarPage from "./NavbarPage";
-import FlightSearchPage from "./FlightSearchPage";
+import Navbar from "../Components/Navbar";
+import FlightSearch from "../Components/FlightSearch";
 import "../styles/auth.css";
 
 export default function HomePage({
@@ -13,7 +13,7 @@ export default function HomePage({
 }) {
   return (
     <div className="home-page-wrapper">
-      <NavbarPage
+      <Navbar
         activeTab={activeTab}
         user={user}
         onSelectTab={onSelectTab}
@@ -22,7 +22,7 @@ export default function HomePage({
         onLogout={onLogout}
       />
 
-      <FlightSearchPage onSearchFlights={onSearchFlights} />
+      <FlightSearch onSearchFlights={onSearchFlights} />
     </div>
   );
 }

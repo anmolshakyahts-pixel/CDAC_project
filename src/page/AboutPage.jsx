@@ -1,4 +1,4 @@
-import NavbarPage from "./NavbarPage";
+import NavbarPage from "../Components/Navbar";
 import AboutView from "../views/AboutView";
 
 export default function AboutPage({

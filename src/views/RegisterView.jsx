@@ -1,4 +1,4 @@
-import AuthSliderPanel from "./AuthSliderPanel";
+import AuthSliderPanel from "../Components/AuthSliderPanel";
 
 export default function RegisterView({
   isOpen = true,
