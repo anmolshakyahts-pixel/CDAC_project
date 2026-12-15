@@ -1,3 +1,5 @@
+
+
 /* =========================================
    1. Top Navbar
    ========================================= */
@@ -364,8 +366,8 @@
 
 .auth-slider-panel {
   position: relative;
-  flex: 0 0 45%;
-  width: 45%;
+  flex: 0 0 42%;
+  width: 42%;
   min-height: 450px;
   background: #08182c;
   color: #ffffff;
@@ -485,7 +487,7 @@
 
 .auth-form-panel {
   flex: 1;
-  width: 55%;
+  width: 58%;
   padding: 1.6rem 1.7rem;
   overflow-y: auto;
   display: flex;
@@ -764,5 +766,440 @@
     flex: none;
     width: 100%;
     padding: 1.25rem;
+  }
+}
+
+/* =========================================
+   6. SkyPass Registration Form Styles (3 Boxes)
+   ========================================= */
+.auth-split-modal.skypass-modal {
+  max-width: 1020px;
+}
+
+.skypass-form-panel {
+  justify-content: flex-start;
+  padding-top: 1.5rem;
+}
+
+.skypass-header {
+  margin-bottom: 1rem;
+  padding-right: 1.8rem;
+}
+
+.skypass-header h3 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.skypass-header p {
+  margin: 0.25rem 0 0;
+  font-size: 0.84rem;
+  color: #64748b;
+}
+
+.skypass-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.skypass-box {
+  border: 1.5px solid #94a3b8;
+  border-radius: 12px;
+  padding: 0.95rem 1.05rem 0.65rem;
+  background: #f8fafc;
+  box-shadow: 0 2px 8px rgba(15, 41, 74, 0.05);
+}
+
+.skypass-box-title {
+  margin: 0 0 0.8rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1.5px solid #cbd5e1;
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: #0f294a;
+}
+
+.skypass-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+  margin-bottom: 0.65rem;
+}
+
+.skypass-field label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #334155;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.skypass-field input,
+.skypass-field select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.58rem 0.75rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  color: #0f172a;
+  background: #ffffff;
+  outline: none;
+}
+
+.skypass-field input:focus,
+.skypass-field select:focus {
+  border-color: #0f294a;
+  box-shadow: 0 0 0 2px rgba(15, 41, 74, 0.1);
+}
+
+.skypass-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  align-items: start;
+}
+
+.skypass-phone-box {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.skypass-phone-box select {
+  width: 98px;
+  flex-shrink: 0;
+}
+
+.skypass-box .password-box {
+  background: #ffffff;
+}
+
+.skypass-hint {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.68rem;
+  color: #64748b;
+  text-align: left;
+  white-space: nowrap;
+}
+
+
+
+@media (max-width: 850px) {
+  .skypass-row-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================
+   7. Stepper Line & Step Navigation Buttons
+   ========================================= */
+.skypass-stepper {
+  position: relative;
+  margin-bottom: 1.1rem;
+  padding-right: 1.8rem;
+}
+
+.skypass-step-track {
+  position: relative;
+  height: 4px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  margin-bottom: 0.65rem;
+  overflow: hidden;
+}
+
+.skypass-step-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #0f294a 0%, #c88a1e 100%);
+  transition: width 0.25s ease;
+}
+
+.skypass-step-items {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.skypass-step-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.skypass-step-item.active {
+  color: #0f294a;
+}
+
+.skypass-step-item.done {
+  color: #15803d;
+}
+
+.skypass-step-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 800;
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.skypass-step-item.active .skypass-step-dot {
+  background: #0f294a;
+  color: #ffffff;
+}
+
+.skypass-step-item.done .skypass-step-dot {
+  background: #15803d;
+  color: #ffffff;
+}
+
+.skypass-nav-actions {
+  margin-top: 0.35rem;
+}
+
+.skypass-step-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.skypass-final-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  width: 100%;
+}
+
+.skypass-prev-btn {
+  width: 100%;
+  padding: 0.72rem 1.25rem;
+  border: 1px solid #94a3b8;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #0f294a;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.skypass-prev-btn:hover {
+  background: #f1f5f9;
+}
+
+.skypass-next-btn {
+  width: 100%;
+  padding: 0.72rem 1.25rem;
+  border: none;
+  border-radius: 9px;
+  background: #0f294a;
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.skypass-next-btn:hover {
+  background: #163a68;
+}
+
+.skypass-final-actions .submit-btn {
+  width: 100%;
+  margin-top: 0;
+}
+/* =========================================
+   8. About Section with Leadership & Crew Showcase
+   ========================================= */
+.about-airline-card {
+  max-width: 1120px;
+  text-align: left;
+  padding: 2.5rem;
+}
+
+.about-top-intro {
+  text-align: center;
+  max-width: 740px;
+  margin: 0 auto;
+}
+
+.about-airline-card h2 {
+  margin: 0.65rem 0 0.6rem;
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #0f294a;
+}
+
+.about-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-top: 1.85rem;
+}
+
+.about-stat-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1.05rem 0.85rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.about-stat-value {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #0f294a;
+}
+
+.about-stat-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #64748b;
+}
+
+/* Two-Column Team Image Cards */
+.about-team-showcase {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+  margin-top: 1.75rem;
+}
+
+.about-team-card {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(15, 41, 74, 0.06);
+  display: flex;
+  flex-direction: column;
+}
+
+.about-team-img-wrap {
+  position: relative;
+  width: 100%;
+  height: 270px;
+  background: #08182c;
+  overflow: hidden;
+}
+
+.about-team-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.about-team-card:hover .about-team-img-wrap img {
+  transform: scale(1.03);
+}
+
+.about-team-tag {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 0.85rem;
+  background: rgba(8, 24, 44, 0.88);
+  color: #e2b857;
+  border: 1px solid rgba(226, 184, 87, 0.45);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+}
+
+.about-team-body {
+  padding: 1.2rem 1.3rem;
+}
+
+.about-team-body h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #0f294a;
+}
+
+.about-team-body p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: #475569;
+}
+
+/* Highlights Grid */
+.about-highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 1.35rem;
+}
+
+.about-highlight-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1.15rem;
+}
+
+.about-highlight-box h3 {
+  margin: 0 0 0.4rem;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #0f294a;
+}
+
+.about-highlight-box p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: #475569;
+}
+
+.about-cta-row {
+  margin-top: 1.8rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.about-secondary-btn {
+  width: auto;
+  padding: 0.8rem 1.75rem;
+}
+
+@media (max-width: 850px) {
+  .about-airline-card {
+    padding: 1.4rem;
+  }
+
+  .about-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about-team-showcase,
+  .about-highlights-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-team-img-wrap {
+    height: 220px;
   }
 }

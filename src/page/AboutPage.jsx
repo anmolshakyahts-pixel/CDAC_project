@@ -1,5 +1,6 @@
 import NavbarPage from "../Components/Navbar";
 import AboutView from "../views/AboutView";
+import "../styles/auth.css";
 
 export default function AboutPage({
   activeTab = "about",
@@ -7,10 +8,21 @@ export default function AboutPage({
   onSelectTab,
   onAuthSuccess,
   onLogout,
+  onOpenRegister,
 }) {
   const welcomeTitle = "Welcome to Skyline Airways";
   const welcomeMessage =
-    "Aapka swagat hai Skyline Airways mein. Hum safe, comfortable aur hassle-free air travel ka anubhav pradan karte hain.";
+    "Welcome to Skyline Airways. We deliver a safe, comfortable, and hassle-free air travel experience by bringing together dependable flight operations, attentive service, and our SkyPass loyalty program so every journey feels smooth from booking to arrival.";
+
+  const handleExploreFlights = () => {
+    if (onSelectTab) {
+      onSelectTab("home");
+    } else {
+      document
+        .querySelector(".flight-search-section")
+        ?.scrollIntoView({ behavior: "smooth" });
+    }
+  };
 
   return (
     <div className="home-page-wrapper">
@@ -25,6 +37,8 @@ export default function AboutPage({
       <AboutView
         welcomeTitle={welcomeTitle}
         welcomeMessage={welcomeMessage}
+        onExploreFlights={handleExploreFlights}
+        onOpenRegister={onOpenRegister}
       />
     </div>
   );
