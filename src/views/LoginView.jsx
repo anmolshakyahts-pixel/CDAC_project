@@ -66,7 +66,7 @@ export default function LoginView({
           <form onSubmit={onSubmit} className="auth-form" noValidate>
             <input
               type="text"
-              placeholder="Email ya Frequent Flyer ID"
+              placeholder="Email "
               value={identifier}
               onChange={(e) => onIdentifierChange?.(e.target.value)}
             />
