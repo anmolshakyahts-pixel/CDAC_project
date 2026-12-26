@@ -1,6 +1,7 @@
 import NavbarPage from "../Components/Navbar";
 import AboutView from "../views/AboutView";
 import "../styles/auth.css";
+import Footer from "../Components/Footer";
 
 export default function AboutPage({
   activeTab = "about",
@@ -40,6 +41,7 @@ export default function AboutPage({
         onExploreFlights={handleExploreFlights}
         onOpenRegister={onOpenRegister}
       />
+        <Footer onSelectTab={onSelectTab} />
     </div>
   );
 }

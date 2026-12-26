@@ -1,6 +1,7 @@
 import Navbar from "../Components/Navbar";
 import FlightSearch from "../Components/FlightSearch";
 import "../styles/auth.css";
+import Footer from "../Components/Footer";
 
 export default function HomePage({
   activeTab = "home",
@@ -23,6 +24,7 @@ export default function HomePage({
       />
 
       <FlightSearch onSearchFlights={onSearchFlights} />
+        <Footer onSelectTab={onSelectTab} />
     </div>
   );
 }
