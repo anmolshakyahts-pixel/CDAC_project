@@ -31,7 +31,7 @@ public class SecurityConfig {
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
-                        .requestMatchers("/api/auth/**", "/error").permitAll()
+                        .requestMatchers("/api/auth/**", "/api/flights/search", "/error").permitAll()
                         .anyRequest().authenticated()
                 );
         return http.build();
@@ -50,4 +50,3 @@ public class SecurityConfig {
         return source;
     }
 }
-

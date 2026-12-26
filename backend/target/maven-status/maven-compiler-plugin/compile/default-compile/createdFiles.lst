@@ -1,7 +1,13 @@
-com\example\backend\model\User.class
+com\example\backend\service\FlightService.class
 com\example\backend\dto\LoginRequest.class
 com\example\backend\controller\AuthController.class
-com\example\backend\repository\UserRepository.class
+com\example\backend\model\AirlineCompany.class
 com\example\backend\BackendApplication.class
-com\example\backend\config\SecurityConfig.class
+com\example\backend\dto\FlightSearchResponse.class
 com\example\backend\service\AuthService.class
+com\example\backend\model\User.class
+com\example\backend\model\Flight.class
+com\example\backend\controller\FlightController.class
+com\example\backend\repository\FlightRepository.class
+com\example\backend\repository\UserRepository.class
+com\example\backend\config\SecurityConfig.class
